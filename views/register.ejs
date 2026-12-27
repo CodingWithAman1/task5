@@ -1,27 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <%- include('partials/head', { title }) %>
-<body class="bg-white">
-  <div class="container-fluid p-0">
-    <div class="row g-0 min-vh-100">
-      <div class="col-12 col-lg-6 d-flex flex-column justify-content-between px-4 px-sm-5 py-4">
-        <div>
-          <a href="/login" class="text-decoration-none fw-bold text-primary fs-3 brand-mark">THE APP</a>
-        </div>
+<body class="app-body d-flex flex-column min-vh-100">
+  <header class="auth-topbar border-bottom">
+    <div class="container-xl px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center">
+      <a href="/login" class="text-decoration-none d-inline-flex align-items-center gap-2">
+        <span class="brand-badge d-inline-flex align-items-center justify-content-center rounded-2">
+          <i class="bi bi-grid-1x2-fill"></i>
+        </span>
+        <span class="brand-text text-dark fw-semibold">RosterHQ</span>
+      </a>
+      <a href="/login" class="btn btn-sm btn-outline-teal">Sign in</a>
+    </div>
+  </header>
 
-        <div class="auth-form-wrap mx-auto w-100 py-4">
-          <p class="text-muted small mb-1">Start your journey</p>
-          <h1 class="h4 fw-semibold mb-4">Create Your Account</h1>
+  <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3 py-5">
+    <div class="auth-shell w-100">
+      <div class="card border auth-card overflow-hidden">
+        <div class="auth-accent-bar"></div>
+        <div class="card-body p-4 p-sm-4">
+          <div class="mb-4">
+            <h1 class="h4 fw-semibold text-dark mb-1">Create an account</h1>
+            <p class="text-muted small mb-0">Join the workspace immediately. Email confirmation is sent in the background.</p>
+          </div>
 
           <%- include('partials/alerts') %>
 
           <form action="/register" method="post" novalidate>
-            <div class="auth-field border rounded px-3 py-2 mb-3">
-              <label for="name" class="form-label text-muted small mb-0">Full name</label>
-              <div class="d-flex align-items-center">
+            <div class="mb-3">
+              <label for="name" class="form-label small fw-medium text-secondary mb-1">Full name</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-secondary">
+                  <i class="bi bi-person"></i>
+                </span>
                 <input
                   type="text"
-                  class="form-control border-0 p-0 shadow-none bg-transparent"
+                  class="form-control shadow-none"
                   id="name"
                   name="name"
                   value="<%= form.name || '' %>"
@@ -29,48 +43,56 @@
                   autocomplete="name"
                   required
                 >
-                <i class="bi bi-person-fill text-secondary ms-2"></i>
               </div>
             </div>
 
-            <div class="auth-field border rounded px-3 py-2 mb-3">
-              <label for="position" class="form-label text-muted small mb-0">Position / Company (optional)</label>
-              <div class="d-flex align-items-center">
+            <div class="mb-3">
+              <label for="position" class="form-label small fw-medium text-secondary mb-1">
+                Role &amp; company <span class="text-muted fw-normal">(optional)</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-secondary">
+                  <i class="bi bi-building"></i>
+                </span>
                 <input
                   type="text"
-                  class="form-control border-0 p-0 shadow-none bg-transparent"
+                  class="form-control shadow-none"
                   id="position"
                   name="position"
                   value="<%= form.position || '' %>"
-                  placeholder="Engineer, Acme Inc."
+                  placeholder="Operations Lead, Acme Corp."
                 >
-                <i class="bi bi-briefcase-fill text-secondary ms-2"></i>
               </div>
             </div>
 
-            <div class="auth-field border rounded px-3 py-2 mb-3">
-              <label for="email" class="form-label text-muted small mb-0">E-mail</label>
-              <div class="d-flex align-items-center">
+            <div class="mb-3">
+              <label for="email" class="form-label small fw-medium text-secondary mb-1">Email address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-secondary">
+                  <i class="bi bi-envelope"></i>
+                </span>
                 <input
                   type="email"
-                  class="form-control border-0 p-0 shadow-none bg-transparent"
+                  class="form-control shadow-none"
                   id="email"
                   name="email"
                   value="<%= form.email || '' %>"
-                  placeholder="test@example.com"
+                  placeholder="name@company.com"
                   autocomplete="email"
                   required
                 >
-                <i class="bi bi-envelope-fill text-secondary ms-2"></i>
               </div>
             </div>
 
-            <div class="auth-field border rounded px-3 py-2 mb-3">
-              <label for="password" class="form-label text-muted small mb-0">Password</label>
-              <div class="d-flex align-items-center">
+            <div class="mb-4">
+              <label for="password" class="form-label small fw-medium text-secondary mb-1">Password</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-secondary">
+                  <i class="bi bi-shield-lock"></i>
+                </span>
                 <input
                   type="password"
-                  class="form-control border-0 p-0 shadow-none bg-transparent"
+                  class="form-control shadow-none"
                   id="password"
                   name="password"
                   placeholder="Any non-empty password"
@@ -79,7 +101,7 @@
                 >
                 <button
                   type="button"
-                  class="btn btn-link p-0 ms-2 text-secondary text-decoration-none toggle-password"
+                  class="btn btn-outline-secondary toggle-password"
                   data-target="password"
                   data-bs-toggle="tooltip"
                   title="Show or hide password"
@@ -90,18 +112,18 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 py-2">Sign Up</button>
+            <button type="submit" class="btn btn-teal w-100 py-2 fw-medium">
+              <i class="bi bi-person-plus me-1"></i>Create account
+            </button>
           </form>
         </div>
 
-        <div class="small">
-          <span class="text-muted">Already have an account? <a href="/login">Sign in</a></span>
+        <div class="card-footer bg-light border-top px-4 py-3 text-center small text-muted">
+          Already have an account? <a href="/login" class="fw-medium text-decoration-none teal-link">Sign in</a>
         </div>
       </div>
-
-      <div class="col-lg-6 d-none d-lg-block auth-panel" aria-hidden="true"></div>
     </div>
-  </div>
+  </main>
 
   <%- include('partials/scripts') %>
   <script src="/js/auth.js"></script>

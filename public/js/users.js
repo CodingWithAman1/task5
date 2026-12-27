@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectAll = document.getElementById('selectAll');
   const filterInput = document.getElementById('tableFilter');
   const noMatchRow = document.getElementById('noFilterMatchRow');
+  const selectionCount = document.getElementById('selectionCount');
+  const visibleCountLabel = document.getElementById('visibleCountLabel');
   const rows = Array.from(document.querySelectorAll('#usersTable tbody tr.user-row'));
   const btnBlock = document.getElementById('btnBlock');
   const btnUnblock = document.getElementById('btnUnblock');
@@ -22,11 +24,28 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateToolbarState() {
     const visibleCheckboxes = getVisibleCheckboxes();
     const checkedVisible = visibleCheckboxes.filter((cb) => cb.checked);
-    const anyChecked = document.querySelectorAll('.user-checkbox:checked').length > 0;
+    const totalChecked = document.querySelectorAll('.user-checkbox:checked').length;
+    const anyChecked = totalChecked > 0;
 
     if (btnBlock) btnBlock.disabled = !anyChecked;
     if (btnUnblock) btnUnblock.disabled = !anyChecked;
     if (btnDelete) btnDelete.disabled = !anyChecked;
+
+    if (selectionCount) {
+      selectionCount.textContent = `${totalChecked} selected`;
+      selectionCount.classList.toggle('text-teal', anyChecked);
+      selectionCount.classList.toggle('border-success-subtle', anyChecked);
+      selectionCount.classList.toggle('text-muted', !anyChecked);
+    }
+
+    if (visibleCountLabel) {
+      visibleCountLabel.textContent = `Showing ${visibleCheckboxes.length} of ${rows.length} accounts`;
+    }
+
+    rows.forEach((row) => {
+      const cb = row.querySelector('.user-checkbox');
+      row.classList.toggle('row-selected', Boolean(cb && cb.checked));
+    });
 
     if (!selectAll) {
       return;

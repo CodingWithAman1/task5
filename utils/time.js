@@ -50,4 +50,28 @@ function formatFullDateTime(dateValue) {
   });
 }
 
-module.exports = { formatRelativeTime, formatFullDateTime };
+function formatShortDate(dateValue) {
+  if (!dateValue) {
+    return 'Unknown';
+  }
+
+  return new Date(dateValue).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+
+function getInitials(name) {
+  if (!name) {
+    return '?';
+  }
+
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 1) {
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+module.exports = { formatRelativeTime, formatFullDateTime, formatShortDate, getInitials };

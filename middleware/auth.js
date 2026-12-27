@@ -64,6 +64,15 @@ async function requireActiveUser(req, res, next) {
 
     req.user = user;
     res.locals.currentUser = user;
+    res.locals.currentUserInitials = user.name
+      ? user.name
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((part) => part[0].toUpperCase())
+          .join('')
+      : '?';
     next();
   } catch (err) {
     next(err);

@@ -3,7 +3,7 @@ const { Op } = require('sequelize');
 const User = require('../models/user');
 const { requireActiveUser, clearAuthCookie } = require('../middleware/auth');
 const { setFlash } = require('../middleware/flash');
-const { formatRelativeTime, formatFullDateTime } = require('../utils/time');
+const { formatRelativeTime, formatFullDateTime, formatShortDate, getInitials } = require('../utils/time');
 
 const router = express.Router();
 
@@ -41,16 +41,24 @@ router.get('/', async (req, res, next) => {
         : [[column, directionSql], ['id', 'ASC']];
 
     const users = await User.findAll({ order });
-    const unverifiedCount = users.filter((u) => u.status === 'unverified').length;
+    const stats = {
+      total: users.length,
+      active: users.filter((u) => u.status === 'active').length,
+      unverified: users.filter((u) => u.status === 'unverified').length,
+      blocked: users.filter((u) => u.status === 'blocked').length
+    };
 
     res.render('users', {
-      title: 'User Management',
+      title: 'Directory',
       users,
-      unverifiedCount,
+      stats,
+      unverifiedCount: stats.unverified,
       sortKey,
       sortDir,
       formatRelativeTime,
-      formatFullDateTime
+      formatFullDateTime,
+      formatShortDate,
+      getInitials
     });
   } catch (err) {
     next(err);
