@@ -1,0 +1,66 @@
+*,
+*::before,
+*::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #212529;
+}
+
+.brand-mark {
+  letter-spacing: 0.08em;
+}
+
+.auth-form-wrap {
+  max-width: 380px;
+}
+
+.auth-field {
+  background-color: #ffffff;
+  border-color: #dee2e6 !important;
+}
+
+.auth-field:focus-within {
+  border-color: #0d6efd !important;
+}
+
+.auth-panel {
+  background-color: #3659a2;
+  background-image:
+    linear-gradient(135deg, rgba(13, 110, 253, 0.35) 0%, rgba(25, 42, 86, 0.45) 100%),
+    linear-gradient(60deg, #4b6cb7 25%, transparent 25%),
+    linear-gradient(300deg, #274472 25%, transparent 25%),
+    linear-gradient(150deg, #5885af 35%, transparent 35%),
+    linear-gradient(210deg, #41729f 30%, #274472 30%);
+  background-size: 100% 100%, 240px 240px, 240px 240px, 180px 180px, 220px 220px;
+  background-position: 0 0, 0 0, 120px 60px, 40px 80px, 0 0;
+}
+
+.checkbox-col {
+  width: 44px;
+}
+
+.filter-box {
+  width: 220px;
+  max-width: 100%;
+}
+
+#usersTable thead th {
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+#usersTable tbody td {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.row-blocked {
+  background-color: #fafafa;
+}
